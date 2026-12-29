@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marius Arcay | CUDA Fractal Renderer</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav aria-label="Main navigation">
+    <a href="../index.html">About</a>
+    <a href="../articles.html" aria-current="page">Articles</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../links.html">Links</a>
+</nav>
+<main class="shell content">
+<section class="article-page">
+    <h1>CUDA Fractal Renderer</h1>
+    <a class="article-github-link" href="https://github.com/UrGenericName/CUDA-Fractal-Renderer" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    <hr class="article-divider">
+    <img class="article-header-image" src="../icons/project_cuda_fractal_renderer.png" alt="CUDA Fractal Renderer project preview">
+    <article class="article-body">
+<p>Over the past couple weeks, following my path-tracing engine, I've been building a fractal renderer using CUDA to further deepen my understanding of GPU programming.  This was a much smaller project in comparison, but felt as the logical next-step towards truly understanding GPU architecture.  Working with CUDA, a far more explicit GPU programming language in comparison to GLSL, helped me learn the ins and outs of parallelism, where it is best utilized, and some of the architectural drawbacks.</p>
+<p>The main goal of this project was to implement fractal rendering on the CPU, CPU w/ multi-threading, and GPU (CUDA).  I wanted to benchmark and compare the individual screen buffer writes to see what kind of performance I could expect from each render method.  For simplicity, all of these methods write to the same screen buffer, which is then sent to raylib through a render texture on the CPU.  This is actually highly inefficient for GPU rendering.  Ideally, you would want to write directly to a GPU texture.  However, for this specific project, I wasn't aiming for the best overall GPU performance, but rather a solid, isolated benchmark of the time it takes for each render method to ready a screen buffer for raylib.  So in this case, utilizing the most efficient pipeline for buffer writes was simply not needed.  And furthermore, the GPU performance was so substantial regardless, that the overhead of a CPU buffer made little difference.</p>
+<p>On the mathematical side of fractal rendering, I wanted to implement both the classical Mandelbrot set and Julia sets.  Unlike Mandelbrot sets, Julia sets utilize a complex parameter which can create significantly more variety in the types of fractals you can generate.  Because this parameter can be visualized as a point on the complex plane, I designed the renderer to let users drag a cursor to alter the parameter in real-time.  This ended up being far more interactive and intuitive compared to simple sliders in a debug window.</p>
+<figure class="article-video">
+    <div class="article-video-frame">
+        <iframe data-src="https://www.youtube.com/embed/zhxJ9J_EBiU" title="Julia set animation" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <figcaption>Julia set animation with the complex parameter moving through the complex plane. <a href="https://youtu.be/zhxJ9J_EBiU?si=2stkHz5zPN-ttrcv" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+</figure>
+<figure><img src="./images/cuda-fractal-01.png" alt=""><figcaption>Screenshot of a Julia set generated with the parameter c = -0.64 - 0.49i</figcaption></figure>
+<p>Many of the features and systems I wanted to implement were adapted directly from my path-tracing engine.  This includes a image/video renderer, an animation system, a debug window—all of which helped accelerate development and allowed me to focus more of my efforts on the CUDA implementation and underlying mathematics of the project.</p>
+<p>One of the miscellaneous features I implemented was dynamic iteration scaling. This adjusts the iteration count in real-time to keep the color and level of detail consistent across different scales.</p>
+<p>Along with learning CUDA, a fractal renderer seemed like an obvious project choice since it directly leverages my associate degree in mathematics, making the underlying mathematical concepts of fractals highly familiar and digestible.</p>
+<p>During development, I ended up implementing a few unplanned features that I felt were too important to leave out.  One of them was automatic, compile-time detection for CUDA-supported machines.  If CUDA is not detected, it'll automatically strip any GPU related features during compilation and warn the user about a lack of CUDA support.  This was done by editing the .vcxproj file, adding conditions to all of the CUDA related dependencies, and adding a <em>USING_CUDA</em> macro which was used in C++ to strip any CUDA dependent code.</p>
+<p>This was an important feature for me to include, since I actively work on projects with my Intel laptop outside of home.  This could've been implemented more dynamically at runtime with dynamic library loading, but I felt the compile time check worked well enough for the scope and timeline of this project.</p>
+<div class="article-image-pair">
+    <figure><img src="./images/cuda-fractal-02.png" alt="CUDA GPU render method guarded by a USING_CUDA preprocessor condition"><figcaption>The GPU render-method is wrapped with an #ifdef preprocessor directive</figcaption></figure>
+    <figure><img src="./images/cuda-fractal-03.png" alt="Debug window on a machine without CUDA support"><figcaption>Screenshot of the debug window on a non-CUDA supported machine</figcaption></figure>
+</div>
+<p>While this project is relatively feature complete, there are a few additions I would've made given more time and foresight.  One of these was arbitrary-precision data types as opposed to standard C++ primitives.  Unfortunately, this was not something considered at the beginning of the project; instead, I used a compile-time alias that can be swapped between builds.  One of the drawbacks with implementing arbitrary-precision data types with this project is CUDA compatibility.  Unless I wanted to develop an entire data type from scratch, I'd have to find a library which was compatible with CUDA.  The lack of arbitrary precision means there is a fixed limit to how far you can zoom.  Fortunately, using the largest floating-point primitive, long double, still allowed for a highly impressive zoom.</p>
+<p>Lastly, we have the performance benchmarks, which were the primary focus of this project.  To reiterate, these benchmarks are the measure of the time it takes for each render method to ready an entire CPU screen buffer.  At 1080p resolution, with floating point precision, I measured a 6.6x speedup between single-threaded CPU and multi-threaded CPU rendering, a 15x speedup between multi-threaded CPU and GPU rendering, and a 99.4x speedup between the single-threaded CPU and GPU rendering.  Obviously, these results will vary based on resolution, precision type, and iteration count; however, one fact remained entirely consistent: GPU rendering was always orders of magnitude faster than the CPU alternatives.</p>
+<figure><img src="./images/cuda-fractal-04.png" alt=""></figure>
+<p>Overall, I found learning CUDA to be a highly rewarding experience, and I can't wait to use the knowledge and skills learned here in future projects.  My next plan is to develop a basic liquid renderer in OpenGL, so stay tuned for that!</p></article>
+    <a class="article-back-link article-back-link-bottom" href="../articles.html">← Back to Articles</a>
+</section>
+</main>
+<script src="./youtube-embeds.js"></script>
+</body>
+</html>

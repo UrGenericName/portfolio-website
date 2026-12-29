@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marius Arcay | OpenGL PBR Path Tracing Engine</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav aria-label="Main navigation">
+    <a href="../index.html">About</a>
+    <a href="../articles.html" aria-current="page">Articles</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../links.html">Links</a>
+</nav>
+<main class="shell content">
+<section class="article-page">
+    <h1>OpenGL PBR Path Tracing Engine</h1>
+    <a class="article-github-link" href="https://github.com/UrGenericName/OpenGL-Path-Tracer" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    <hr class="article-divider">
+    <img class="article-header-image" src="../icons/project_opengl_path_tracer.png" alt="OpenGL path tracing engine project preview">
+    <article class="article-body">
+<p>Over the past month, I've been hard at work building a PBR Path-Tracing Engine developed in OpenGL. This project served as an opportunity to finally delve headfirst into the intimidating prospect of learning a graphics API for the first time. It has been quite the challenge, yet deeply rewarding, teaching me many of the technical fundamentals of graphics APIs.</p>
+<p>My primary objective for this project was to build a reasonably flexible, path-tracing capable engine designed around standardized pipelines and conventions, such as PBR materials, Monte Carlo sampling, etc.  It is worth clarifying that I aimed to build a complete engine rather than a simple renderer.  At the end of the project I wanted a user to be able to build and render scenes from scratch, without needing to interface with any of the underlying C++ code in the process.  This involved implementing interactive components such as a scene importer/exporter, dedicated editor window, translation gizmo, various visualization modes—all of which helped bridge the gap between a basic renderer and a complete engine.</p>
+<p>While there are still issues that should ideally be ironed out at some-point, such as the OBJ importer lacking a native triangulation solution, a handful of unresolved crashes, improving overall performance—in general this engine successfully fulfills its core objective.</p>
+<figure><img src="./images/opengl-path-tracer-01.png" alt=""><figcaption>The editor window allows for on-the-fly scene, mesh, material and post-processing adjustments alongside debug and image/video rendering controls.</figcaption></figure>
+<p>Utilizing all these systems allowed me to build, and render, entire scenes with reasonable flexibility.  While it's nowhere near perfect, I think it was highly successful as a technical study and proof of concept.</p>
+<p>In addition to my primary objective, some of the technical goals I had in regard to rendering included an implementation of a PBR pipeline (Albedo, Normal, Roughness, and Metallic maps), Cook-Torrance specular BRDF microfacet reflectance model, and Monte Carlo sampling.  For performance, I aimed to implement a Z-prepass to cut down on overdraw, alongside model-level bounding boxes for collision detection.</p>
+<figure><img src="./images/opengl-path-tracer-02.png" alt=""><figcaption>Classic Cornell Box render (8 bounces, 20,384 samples)</figcaption></figure>
+<p>Adopting a PBR workflow unlocked a vast array of possibilities in regard to object variety.  Achieving this was a major milestone in the project, as it dramatically elevated the potential for realism in renders.  I was now able to properly integrate my own assets or any widely-available, third party PBR assets.</p>
+<p>Below is a render of a high-fidelity <a href="https://www.fab.com/listings/ffba6d80-3166-4648-a7e3-3f90e6a60131" target="_blank" rel="nofollow noopener">soccer ball model</a>, illustrating the engine's PBR and path-tracing capabilities.</p>
+<figure class="article-video">
+    <div class="article-video-frame">
+        <iframe data-src="https://www.youtube.com/embed/AvZem1g2c6Y" title="Soccer ball path-tracing video" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <figcaption>3D model courtesy of Quixel Megascans. <a href="https://youtu.be/AvZem1g2c6Y?si=iucY3D_-4-IGycGk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+</figure>
+<p>To accommodate video renders, I implemented a flexible animation system, which allows the user to create and hook animation functions to meshes or cameras.  These functions execute every frame and allow for various changes to an object's position, rotation, scale, emission, texture-set, tint etc.</p>
+<p>Some of the basic functions I implemented for this showcase include hue-spin, linear mesh translation, sine-wave move and camera orbit functions.  This render below utilizes the hue-spin and mesh-translation animations.</p>
+<p>Being and offline renderer, maximum performance wasn't the main goal.  However, I still felt it important to keep performance in mind throughout the project, optimizing where reasonable to learn OpenGL's limits and bottlenecks.  This includes ensuring buffers are only updated when necessary, using a texture pool to avoid redundant duplicates, limiting conditional branching in my fragment shaders, etc.</p>
+<p>For the latter, I ended up with some clever bitwise operations as a replacement to conditional branches.  For example, I needed a way to help users visually distinguish highlighted objects from other similar looking yellow objects in the scene.  To achieve this, I wanted to overlay a dotted pattern across any highlighted objects to make them stand out.  Initially I built this pattern with a if-statement, but later optimized it by switching to a bitwise operation.</p>
+<figure class="article-figure-inline article-figure-float-right"><img src="./images/opengl-path-tracer-03.png" alt="Path-traced scene with a selected object highlighted using a dotted pattern"></figure>
+<p>Most of my performance considerations were small choices like this, more focused on avoidance rather than implementing large acceleration structures.  While this specific example yielded no measurable performance gain, its a good reflection of the mindset I had while writing these shaders.  One of the big optimizations that felt a bit out of scope for this project was a bounding-volume hierarchy.  I still would like to use this at some point in one of my future projects, but for this one I opted to a simpler, less efficient, model &amp; bounding-box pair.</p>
+<p class="article-flow-clear">Overall, I am incredibly pleased with how this project turned out and am excited to have cleared the beginner’s hurdle of graphics programming.  I look forward to utilizing everything I've learned in future graphics projects, and I plan to explore more APIs down the road.</p></article>
+    <a class="article-back-link article-back-link-bottom" href="../articles.html">← Back to Articles</a>
+</section>
+</main>
+<script src="./youtube-embeds.js"></script>
+</body>
+</html>

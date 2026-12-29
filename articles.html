@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marius Arcay | Articles</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<nav aria-label="Main navigation">
+    <a href="./index.html">About</a>
+    <a href="./articles.html" aria-current="page">Articles</a>
+    <a href="./projects.html">Projects</a>
+    <a href="./links.html">Links</a>
+</nav>
+<main class="shell content">
+<section>
+    <h1>Articles</h1>
+    <div class="article-list">
+        <a class="article-list-item" href="./articles/cuda-fractal-renderer.html" aria-label="Read CUDA Fractal Renderer article">
+            <div class="article-list-gallery" aria-hidden="true">
+                <img src="./icons/project_cuda_fractal_renderer.png" alt="">
+                <img src="./articles/images/cuda-fractal-01.png" alt="">
+                <img src="./articles/images/cuda-fractal-02.png" alt="">
+            </div>
+            <div class="article-list-content">
+                <div class="article-list-heading">
+                    <h2 class="article-list-title">CUDA Fractal Renderer</h2>
+                    <p class="article-list-skills"><span>Skills</span> C++, CUDA, Raylib, Multithreading</p>
+                </div>
+                <div class="article-list-copy">
+                    <p class="article-list-excerpt">Over the past couple weeks, following my path-tracing engine, I've been building a fractal renderer using CUDA to further deepen my understanding of GPU programming. This was a much smaller project in comparison, but felt as the logical next-step towards truly understanding GPU architecture. Working with CUDA, a far more explicit GPU programming language in comparison to GLSL, helped me learn the ins and outs of parallelism, where it is best utilized, and some of the architectural drawbacks. The main goal of this project was to implement fractal rendering on the CPU, CPU w/ multi-threading, and GPU (CUDA). I wanted to benchmark and compare the individual screen buffer writes to see what kind of performance I could expect from each render method.</p>
+                    <span class="article-read-link">Read article <span aria-hidden="true">→</span></span>
+                </div>
+            </div>
+        </a>
+        <a class="article-list-item" href="./articles/opengl-path-tracing-engine.html" aria-label="Read OpenGL PBR Path Tracing Engine article">
+            <div class="article-list-gallery" aria-hidden="true">
+                <img src="./icons/project_opengl_path_tracer.png" alt="">
+                <img src="./articles/images/opengl-path-tracer-02.png" alt="">
+                <img src="./articles/images/opengl-path-tracer-01.png" alt="">
+            </div>
+            <div class="article-list-content">
+                <div class="article-list-heading">
+                    <h2 class="article-list-title">OpenGL PBR Path Tracing Engine</h2>
+                    <p class="article-list-skills"><span>Skills</span> C++, OpenGL, GLSL, PBR, Monte Carlo Rendering</p>
+                </div>
+                <div class="article-list-copy">
+                    <p class="article-list-excerpt">Over the past month, I've been hard at work building a PBR Path-Tracing Engine developed in OpenGL. This project served as an opportunity to finally delve headfirst into the intimidating prospect of learning a graphics API for the first time. It has been quite the challenge, yet deeply rewarding, teaching me many of the technical fundamentals of graphics APIs. My primary objective for this project was to build a reasonably flexible, path-tracing capable engine designed around standardized pipelines and conventions, such as PBR materials and Monte Carlo sampling. I aimed to build a complete engine rather than a simple renderer.</p>
+                    <span class="article-read-link">Read article <span aria-hidden="true">→</span></span>
+                </div>
+            </div>
+        </a>
+    </div>
+</section>
+</main>
+</body>
+</html>
