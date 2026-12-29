@@ -317,12 +317,6 @@ p {
     filter: saturate(1);
 }
 
-.project-article-link {
-    margin-top: 16px !important;
-    color: var(--accent-strong);
-    font-weight: 650;
-}
-
 .article-list {
     max-width: 960px;
     display: flex;
@@ -332,7 +326,7 @@ p {
 
 .article-list-item {
     display: grid;
-    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
     grid-template-areas: "gallery content";
     align-items: stretch;
     column-gap: 32px;
@@ -382,7 +376,7 @@ p {
 .article-list-gallery {
     grid-area: gallery;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
     min-height: 240px;
     gap: 8px;
