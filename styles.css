@@ -357,20 +357,15 @@ p {
     letter-spacing: -0.02em;
 }
 
+.article-list-date {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 .article-list-item:hover .article-list-title {
     color: var(--accent-strong);
-}
-
-.article-list-skills {
-    margin: 6px 0 0;
-    color: var(--accent-strong);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.article-list-skills span {
-    margin-right: 8px;
-    font-weight: 700;
 }
 
 .article-list-gallery {
@@ -430,7 +425,14 @@ p {
 }
 
 .article-page > h1 {
+    margin-bottom: 8px;
+}
+
+.article-date {
+    display: block;
     margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .article-github-link {
