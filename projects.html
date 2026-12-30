@@ -21,13 +21,15 @@
         <a href="./articles/cuda-fractal-renderer.html" class="card-link">
             <div class="card split-card">
                 <div class="card-content">
-                    <h3>CUDA Fractal Renderer (C++)</h3>
+                    <h3>CUDA Fractal Renderer</h3>
                     <p class="project-meta">C++ · CUDA · Multithreading · Git · Visual Studio</p>
                     <p>
-                        Built a CUDA-accelerated fractal renderer achieving a
-                        100&times; GPU speedup over single-threaded CPU benchmarks
-                        across Mandelbrot and Julia sets, with CPU/GPU benchmarking,
-                        dynamic iteration scaling, and video rendering.
+                        Built a GPU-accelerated fractal renderer using CUDA,
+                        achieving a 100&times; GPU speedup over single-threaded CPU benchmarks;
+                        implemented animation, image/video rendering, an interactive UI,
+                        and benchmarking to compare CPU/GPU rendering speeds;
+                        simplified cross-platform installation by automating hardware checks
+                        and removing extra dependencies.
                     </p>
                 </div>
                 <div class="card-image">
@@ -39,13 +41,15 @@
         <a href="./articles/opengl-path-tracing-engine.html" class="card-link">
             <div class="card split-card">
                 <div class="card-content">
-                    <h3>OpenGL PBR Path Tracer (C++)</h3>
+                    <h3>OpenGL PBR Path Tracing Engine</h3>
                     <p class="project-meta">C++ · OpenGL · GLSL · Git · Visual Studio</p>
                     <p>
-                        Built a GPU-accelerated path tracer using OpenGL/GLSL with
-                        Monte Carlo sampling and Cook-Torrance GGX PBR, supporting
-                        texture-based materials, depth prepass rendering,
-                        scene importing, and interactive rendering tools.
+                        Built a GPU path tracing engine using OpenGL to realistically
+                        simulate and render the interaction of physically based materials
+                        with lighting; implemented Monte Carlo sampling, a depth prepass
+                        to reduce overdraw, texture pooling to limit VRAM usage, and
+                        bounding-volume intersection tests; developed interactive rendering
+                        infrastructure featuring a translation gizmo, material editor, and debug modes.
                     </p>
                 </div>
                 <div class="card-image">
@@ -58,11 +62,14 @@
             <div class="card split-card">
                 <div class="card-content">
                     <h3>3D Graphics Library (C++)</h3>
-                    <p class="project-meta">C++ · Multithreading · Visual Studio</p>
+                    <p class="project-meta">C++ · Python · Multithreading · Visual Studio</p>
                     <p>
-                        Built a multi-threaded CPU 3D renderer in C++ featuring
-                        scene configuration, mesh management, animation, and
-                        model conversion for traditional file types.
+                        Built a simple CPU multithreaded 3D graphics library in C++;
+                        engineered a custom ray-casting pipeline from scratch using linear
+                        algebra and trigonometry to compute ray-polygon intersections,
+                        surface normals, and 3D camera projections; included a Python OBJ
+                        model importer, simple shader architecture, animation system,
+                        and scene configuration.
                     </p>
                 </div>
                 <div class="card-image">
@@ -77,9 +84,12 @@
                 <h3>Rooftop (Counter-Strike 2)</h3>
                 <p class="project-meta">3D Art · Counter-Strike 2 · Environment Art</p>
                 <p>
-                    Authored Rooftop, an official Counter-Strike 2 multiplayer map.
-                    Balanced visual fidelity, gameplay, and performance while optimizing
-                    scene geometry, materials, lighting, and assets for a global release.
+                Authored Rooftop, an official Counter-Strike 2 multiplayer map using
+                Valve's proprietary technology, balancing visual fidelity, gameplay,
+                and performance; built, profiled, and optimized scene geometry,
+                materials, lighting, and assets to meet performance standards
+                expected of an official Counter-Strike 2 map; shipped to a global
+                audience of millions of players.
                 </p>
             </div>
             <div class="card-image">
@@ -94,9 +104,8 @@
                     <h3>Environmental Monitoring Device (Capstone Project)</h3>
                     <p class="project-meta">C · MySQL · I2C</p>
                     <p>
-                        Developed a Raspberry Pi-based device in C to collect,
-                        store, and visualize environmental measurements using
-                        I2C sensors and a MySQL database.
+                        Developed a Raspberry Pi device in C using I2C protocols
+                        to collect climate metrics and log data to MySQL.
                     </p>
                 </div>
                 <div class="card-image">
